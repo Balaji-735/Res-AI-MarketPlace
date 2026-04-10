@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q1",
+    "question": "How many customers are in the database?",
+    "expected_sql": "SELECT COUNT(*) AS customer_count FROM Customer;"
+  },
+  {
+    "id": "q2",
+    "question": "How many invoices exist in the database?",
+    "expected_sql": "SELECT COUNT(*) AS invoice_count FROM Invoice;"
+  },
+  {
+    "id": "q3",
+    "question": "How many albums are in the database?",
+    "expected_sql": "SELECT COUNT(*) AS album_count FROM Album;"
+  },
+  {
+    "id": "q4",
+    "question": "How many employees work in the company?",
+    "expected_sql": "SELECT COUNT(*) AS employee_count FROM Employee;"
+  },
+  {
+    "id": "q5",
+    "question": "How many playlists are there?",
+    "expected_sql": "SELECT COUNT(*) AS playlist_count FROM Playlist;"
+  },
+  {
+    "id": "q6",
+    "question": "How many customers are from the USA?",
+    "expected_sql": "SELECT COUNT(*) AS usa_customers FROM Customer WHERE Country = 'USA';"
+  },
+  {
+    "id": "q7",
+    "question": "What is the total revenue from all invoices?",
+    "expected_sql": "SELECT ROUND(SUM(Total), 2) AS total_revenue FROM Invoice;"
+  },
+  {
+    "id": "q8",
+    "question": "What is the average invoice amount?",
+    "expected_sql": "SELECT ROUND(AVG(Total), 2) AS average_invoice_amount FROM Invoice;"
+  },
+  {
+    "id": "q9",
+    "question": "What is the average price per track?",
+    "expected_sql": "SELECT ROUND(AVG(UnitPrice), 2) AS average_track_price FROM Track;"
+  },
+  {
+    "id": "q10",
+    "question": "How many unique genres are there?",
+    "expected_sql": "SELECT COUNT(*) AS genre_count FROM Genre;"
+  }
+]

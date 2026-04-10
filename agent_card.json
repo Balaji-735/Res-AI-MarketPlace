@@ -1,0 +1,40 @@
+{
+  "protocolVersion": "0.3",
+  "name": "chinook-db-agent",
+  "description": "Authenticated Chinook database question-answering agent.",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "authentication": {
+    "schemes": [
+      "bearer"
+    ],
+    "instructions": "Send Authorization: Bearer <token> with all requests."
+  },
+  "skills": [
+    {
+      "id": "chinook-question-answering",
+      "name": "Chinook DB QA",
+      "description": "Answers natural-language questions about the Chinook SQLite database.",
+      "tags": [
+        "sql",
+        "database",
+        "chinook",
+        "question-answering"
+      ],
+      "examples": [
+        "How many invoices exist in the database?",
+        "Which customer spent the most money?"
+      ]
+    }
+  ]
+}

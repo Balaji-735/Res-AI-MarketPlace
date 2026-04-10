@@ -1,0 +1,13 @@
+Run ID,Agent,Latency (s),Accuracy (0-1),Question
+1,Simple Agent,3.54,1.0,"give me information about andrew adams"
+2,Simple Agent,3.67,1.0,"give me information about andrew adams"
+3,Simple Agent,3.40,1.0,"give me information about andrew adams"
+4,Simple Agent,3.77,1.0,"give me information about andrew adams"
+5,Simple Agent,3.85,1.0,"give me information about andrew adams"
+1,ReAct Agent,2.86,1.0,"give me information about andrew adams"
+2,ReAct Agent,1.86,0.0,"give me information about andrew adams"
+3,ReAct Agent,1.64,0.0,"give me information about andrew adams"
+4,ReAct Agent,1.65,1.0,"give me information about andrew adams"
+5,ReAct Agent,1.59,1.0,"give me information about andrew adams"
+Average,Simple Agent,3.64,1.0,"give me information about andrew adams"
+Average,ReAct Agent,1.92,0.6,"give me information about andrew adams"

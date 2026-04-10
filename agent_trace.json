@@ -1,0 +1,177 @@
+[
+  {
+    "run_id": 1,
+    "question": "how many invoices exist in the database?",
+    "answer": "There are **412 invoices** in the database.",
+    "trace_steps": [
+      {
+        "step": "generate_sql",
+        "type": "agent_transfer",
+        "input_tokens": 1408,
+        "output_tokens": 11,
+        "reasoning_tokens": 0,
+        "msg_transfer": "SELECT COUNT(*) FROM Invoice",
+        "timestamp": "2026-01-27T13:17:49.690713"
+      },
+      {
+        "step": "execute_query",
+        "type": "tool_transfer",
+        "tool": "sqlite",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "msg_transfer": "Result: 1 rows",
+        "timestamp": "2026-01-27T13:17:49.700754"
+      },
+      {
+        "step": "summarize_answer",
+        "type": "agent_transfer",
+        "input_tokens": 48,
+        "output_tokens": 14,
+        "reasoning_tokens": 0,
+        "msg_transfer": "There are **412 invoices** in the database.",
+        "timestamp": "2026-01-27T13:17:51.124795"
+      }
+    ]
+  },
+  {
+    "run_id": 2,
+    "question": "how many invoices exist in the database?",
+    "answer": "There are **412 invoices** in the database.",
+    "trace_steps": [
+      {
+        "step": "generate_sql",
+        "type": "agent_transfer",
+        "input_tokens": 1408,
+        "output_tokens": 11,
+        "reasoning_tokens": 0,
+        "msg_transfer": "SELECT COUNT(*) FROM Invoice",
+        "timestamp": "2026-01-27T13:17:57.672573"
+      },
+      {
+        "step": "execute_query",
+        "type": "tool_transfer",
+        "tool": "sqlite",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "msg_transfer": "Result: 1 rows",
+        "timestamp": "2026-01-27T13:17:57.673219"
+      },
+      {
+        "step": "summarize_answer",
+        "type": "agent_transfer",
+        "input_tokens": 48,
+        "output_tokens": 14,
+        "reasoning_tokens": 0,
+        "msg_transfer": "There are **412 invoices** in the database.",
+        "timestamp": "2026-01-27T13:17:59.116780"
+      }
+    ]
+  },
+  {
+    "run_id": 3,
+    "question": "how many invoices exist in the database?",
+    "answer": "There are **412 invoices** in the database.",
+    "trace_steps": [
+      {
+        "step": "generate_sql",
+        "type": "agent_transfer",
+        "input_tokens": 1408,
+        "output_tokens": 11,
+        "reasoning_tokens": 0,
+        "msg_transfer": "SELECT COUNT(*) FROM Invoice",
+        "timestamp": "2026-01-27T13:18:05.879935"
+      },
+      {
+        "step": "execute_query",
+        "type": "tool_transfer",
+        "tool": "sqlite",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "msg_transfer": "Result: 1 rows",
+        "timestamp": "2026-01-27T13:18:05.880632"
+      },
+      {
+        "step": "summarize_answer",
+        "type": "agent_transfer",
+        "input_tokens": 48,
+        "output_tokens": 14,
+        "reasoning_tokens": 0,
+        "msg_transfer": "There are **412 invoices** in the database.",
+        "timestamp": "2026-01-27T13:18:07.263203"
+      }
+    ]
+  },
+  {
+    "run_id": 4,
+    "question": "how many invoices exist in the database?",
+    "answer": "There are **412 invoices** in the database.",
+    "trace_steps": [
+      {
+        "step": "generate_sql",
+        "type": "agent_transfer",
+        "input_tokens": 1408,
+        "output_tokens": 11,
+        "reasoning_tokens": 0,
+        "msg_transfer": "SELECT COUNT(*) FROM Invoice",
+        "timestamp": "2026-01-27T13:18:13.719193"
+      },
+      {
+        "step": "execute_query",
+        "type": "tool_transfer",
+        "tool": "sqlite",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "msg_transfer": "Result: 1 rows",
+        "timestamp": "2026-01-27T13:18:13.719884"
+      },
+      {
+        "step": "summarize_answer",
+        "type": "agent_transfer",
+        "input_tokens": 48,
+        "output_tokens": 14,
+        "reasoning_tokens": 0,
+        "msg_transfer": "There are **412 invoices** in the database.",
+        "timestamp": "2026-01-27T13:18:15.117042"
+      }
+    ]
+  },
+  {
+    "run_id": 5,
+    "question": "how many invoices exist in the database?",
+    "answer": "There are **412 invoices** in the database.",
+    "trace_steps": [
+      {
+        "step": "generate_sql",
+        "type": "agent_transfer",
+        "input_tokens": 1408,
+        "output_tokens": 11,
+        "reasoning_tokens": 0,
+        "msg_transfer": "SELECT COUNT(*) FROM Invoice",
+        "timestamp": "2026-01-27T13:18:21.649572"
+      },
+      {
+        "step": "execute_query",
+        "type": "tool_transfer",
+        "tool": "sqlite",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "msg_transfer": "Result: 1 rows",
+        "timestamp": "2026-01-27T13:18:21.650206"
+      },
+      {
+        "step": "summarize_answer",
+        "type": "agent_transfer",
+        "input_tokens": 48,
+        "output_tokens": 14,
+        "reasoning_tokens": 0,
+        "msg_transfer": "There are **412 invoices** in the database.",
+        "timestamp": "2026-01-27T13:18:23.078640"
+      }
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "agent_id": "chinook-music-sql-agent",
+    "name": "Chinook Music SQL Q&A",
+    "description": "Factual Chinook music-store Q&A powered by SQL lookup (artists, albums, tracks, genres, playlists, customers, invoices, sales).",
+    "price_display": "$29 / month",
+    "version": "1.0.0",
+    "backend_type": "music_local",
+    "backend_mode": "music_sql",
+    "protocol_version": "0.3",
+    "tags": ["music", "chinook", "sql", "database", "lookup"],
+    "examples": [
+      "List Rock tracks",
+      "Show albums by AC/DC",
+      "Who are the top-selling artists?"
+    ]
+  },
+  {
+    "agent_id": "chinook-music-recommender-agent",
+    "name": "Chinook Music Recommender",
+    "description": "Music recommendations from the Chinook catalog using artist/genre/mood signals and popularity from invoice lines.",
+    "price_display": "$29 / month",
+    "version": "1.0.0",
+    "backend_type": "music_local",
+    "backend_mode": "music_recommender",
+    "protocol_version": "0.3",
+    "tags": ["music", "chinook", "recommendations", "playlists"],
+    "examples": [
+      "Suggest songs like AC/DC",
+      "Recommend relaxing jazz tracks",
+      "Give me a workout playlist"
+    ]
+  },
+  {
+    "agent_id": "chinook-music-chat-agent",
+    "name": "Chinook Music Chat",
+    "description": "General chat and help for the Chinook music assistant experience (capabilities, prompts, and guidance).",
+    "price_display": "$9 / month",
+    "version": "1.0.0",
+    "backend_type": "music_local",
+    "backend_mode": "music_chat",
+    "protocol_version": "0.3",
+    "tags": ["music", "chinook", "conversation", "help"],
+    "examples": [
+      "Hello, what can you do?",
+      "How should I ask music questions?",
+      "What kinds of recommendations can you make?"
+    ]
+  },
+  {
+    "agent_id": "chinook-music-studio-agent",
+    "name": "Chinook Music Assistant Studio",
+    "description": "Full multi-agent music assistant bundle: intent routing, SQL lookup, recommendations, memory, and general chat.",
+    "price_display": "$79 / month",
+    "version": "1.0.0",
+    "backend_type": "music_local",
+    "backend_mode": "music_full",
+    "protocol_version": "0.3",
+    "tags": ["music", "chinook", "recommendations", "memory", "conversation", "multi-agent"],
+    "examples": [
+      "Recommend sci-fi-like tracks (then: Who is the artist?)",
+      "Suggest songs like AC/DC",
+      "List Rock tracks"
+    ]
+  }
+]

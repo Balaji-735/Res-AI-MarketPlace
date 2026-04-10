@@ -1,0 +1,78 @@
+Question #,Question,SQL,Result Count,Answer,Latency (s)
+1,How many customers are in the database?,SELECT COUNT(*) AS CustomerCount FROM Customer,1,There are **59 customers** in the database.,4.22
+2,What is the total revenue from all invoices?,SELECT SUM(Total) AS TotalRevenue FROM Invoice,1,"The total revenue from all invoices is **$2,328.60**.",3.07
+3,List the top 5 artists by number of tracks,"SELECT Artist.Name, COUNT(Track.TrackId) AS TrackCount
+FROM Artist
+JOIN Album ON Artist.ArtistId = Album.ArtistId
+JOIN Track ON Album.AlbumId = Track.AlbumId
+GROUP BY Artist.ArtistId
+ORDER BY TrackCount DESC
+LIMIT 5",5,"The top 5 artists by number of tracks are:
+1. **Iron Maiden** (213 tracks)
+2. **U2** (135 tracks)
+3. **Led Zeppelin** (114 tracks)
+4. **Metallica** (112 tracks)
+5. **Lost** (92 tracks).",4.47
+4,How many albums are in the database?,SELECT COUNT(*) AS AlbumCount FROM Album,1,There are **347 albums** in the database.,2.70
+5,What is the most expensive track?,"SELECT * FROM Track
+ORDER BY UnitPrice DESC
+LIMIT 1",1,"The most expensive track is **""Battlestar Galactica: The Story So Far""**, priced at **$1.99**.",3.07
+6,How many employees work in the company?,SELECT COUNT(*) AS EmployeeCount FROM Employee,1,The company has **8 employees**.,2.84
+7,Which genre has the most tracks?,"SELECT g.Name, COUNT(t.TrackId) AS TrackCount
+FROM Genre g
+JOIN Track t ON g.GenreId = t.GenreId
+GROUP BY g.GenreId
+ORDER BY TrackCount DESC
+LIMIT 1",1,"The genre with the most tracks is **Rock**, with **1,297 tracks**.",3.55
+8,What is the average invoice amount?,SELECT AVG(Total) AS AverageInvoiceAmount FROM Invoice,1,The average invoice amount is **$5.65**.,4.00
+9,List the top 3 countries by total sales,"SELECT BillingCountry AS Country, SUM(Total) AS TotalSales
+FROM Invoice
+GROUP BY BillingCountry
+ORDER BY TotalSales DESC
+LIMIT 3",3,"The top 3 countries by total sales are:
+1. **USA** ($523.06)
+2. **Canada** ($303.96)
+3. **France** ($195.10)",4.10
+10,How many playlists are there?,SELECT COUNT(*) AS NumberOfPlaylists FROM Playlist,1,There are **18 playlists**.,3.38
+11,Which artist has the most albums?,"SELECT Artist.Name, COUNT(Album.AlbumId) AS AlbumCount
+FROM Artist
+JOIN Album ON Artist.ArtistId = Album.ArtistId
+GROUP BY Artist.ArtistId
+ORDER BY AlbumCount DESC
+LIMIT 1",1,"The artist with the most albums is **Iron Maiden**, with **21 albums**.",3.61
+12,What is the total number of tracks in the database?,SELECT COUNT(*) AS TotalTracks FROM Track,1,"The total number of tracks in the database is **3,503**.",3.93
+13,Which customer spent the most money?,"SELECT c.CustomerId, c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId, c.FirstName, c.LastName
+ORDER BY TotalSpent DESC
+LIMIT 1",1,"The customer who spent the most money is **Helena Holý**, with a total of **$49.62**.",4.00
+14,How many unique genres are there?,SELECT COUNT(DISTINCT GenreId) FROM Genre,1,There are **25 unique genres**.,3.11
+15,What is the average price per track?,SELECT AVG(UnitPrice) AS AveragePricePerTrack FROM Track,1,The average price per track is **$1.05**.,2.85
+16,List the top 5 best-selling tracks,"SELECT t.Name, SUM(il.Quantity) AS TotalSales
+FROM Track t
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY t.TrackId, t.Name
+ORDER BY TotalSales DESC
+LIMIT 5",5,"The top 5 best-selling tracks are **tied**, with each of the following tracks selling **2 copies**:
+- *Balls to the Wall*
+- *Inject The Venom*
+- *Snowballed*
+- *Overdose*
+- *Deuces Are Wild*",4.69
+17,How many invoices were created in 2009?,"SELECT COUNT(*) AS InvoiceCount
+FROM Invoice
+WHERE strftime('%Y', InvoiceDate) = '2009'",1,"In 2009, **83 invoices** were created.",3.45
+18,Which media type is most common?,"SELECT MediaType.Name, COUNT(*) AS Count
+FROM MediaType
+JOIN Track ON MediaType.MediaTypeId = Track.MediaTypeId
+GROUP BY MediaType.MediaTypeId
+ORDER BY Count DESC
+LIMIT 1",1,"The most common media type is **MPEG audio file**, with 3,034 instances.",3.91
+19,How many customers are from the USA?,SELECT COUNT(*) AS CustomerCount FROM Customer WHERE Country = 'USA',1,There are **13 customers from the USA**.,2.90
+20,What is the total number of playlists and their average size?,"SELECT COUNT(DISTINCT PlaylistId) AS total_playlists,
+       AVG(track_count) AS average_size
+FROM (SELECT p.PlaylistId, COUNT(pt.TrackId) AS track_count
+      FROM Playlist p
+      LEFT JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId
+      GROUP BY p.PlaylistId)",1,"There are **18 playlists** in total, with an **average size of 484.17 tracks** per playlist.",5.91

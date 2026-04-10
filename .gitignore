@@ -1,0 +1,20 @@
+.env
+marketplace.db
+__pycache__/
+chinook.db
+
+# Python envs / build artifacts
+.venv/
+venv/
+env/
+*.pyc
+
+# VS Code local settings
+.vscode/
+
+# Local databases / artifacts
+*.db
+*.sqlite
+*.sqlite3
+
+# Reports / traces (optional to version; keep by default)

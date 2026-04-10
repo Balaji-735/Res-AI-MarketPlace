@@ -1,0 +1,4 @@
+mode,runs,accuracy,avg_latency_ms,avg_agent_latency_ms,avg_protocol_overhead_ms,avg_prompt_tokens,avg_completion_tokens,avg_total_tokens
+direct,10,0.8,4060.72,4060.72,0.0,1469.6,100.9,1570.5
+a2a,10,0.8,3851.63,3842.03,9.6,1469.7,99.2,1568.9
+delta_a2a_minus_direct,,0.0,-209.09,-218.69,9.6,0.1,-1.7,-1.6
