@@ -256,30 +256,224 @@ def extract_bearer_token(request: Request) -> str:
     return token
 
 
+def _marketplace_styles() -> str:
+    return """
+:root {
+  --bg0: #0b1020;
+  --bg1: #121a30;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface2: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #eef2ff;
+  --muted: #a8b4e6;
+  --accent: #7c3aed;
+  --accent2: #22d3ee;
+  --danger: #fb7185;
+  --radius: 14px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --font: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  line-height: 1.55;
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(124, 58, 237, 0.35), transparent 55%),
+    radial-gradient(900px 500px at 88% 0%, rgba(34, 211, 238, 0.2), transparent 50%),
+    linear-gradient(165deg, var(--bg0), var(--bg1) 45%, #0a0f1c);
+}
+a { color: #c4d0ff; text-decoration: none; }
+a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.shell { max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; }
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px; margin-bottom: 28px;
+}
+.brand {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.brand-mark {
+  font-weight: 700; letter-spacing: 0.02em; font-size: 1.15rem;
+  background: linear-gradient(90deg, #e9e4ff, #a5f3fc);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.brand-tag { font-size: 0.82rem; color: var(--muted); }
+.nav {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 6px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.nav a {
+  padding: 8px 14px; border-radius: 999px; color: var(--muted); font-size: 0.9rem; font-weight: 500;
+  text-decoration: none;
+}
+.nav a:hover { color: var(--text); background: var(--surface2); text-decoration: none; }
+.page-head { margin-bottom: 22px; }
+.page-head h1 {
+  margin: 0 0 8px; font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.02em;
+}
+.page-head p { margin: 0; color: var(--muted); max-width: 62ch; }
+.banner {
+  padding: 14px 18px; border-radius: var(--radius); margin-bottom: 22px;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.banner strong { color: #fff; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 22px 20px;
+  margin: 0 0 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+.card h2 { margin: 0 0 10px; font-size: 1.2rem; letter-spacing: -0.01em; }
+.card > p:last-child { margin-bottom: 0; }
+.catalog-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px;
+}
+.catalog-card { display: flex; flex-direction: column; gap: 10px; margin-bottom: 0; height: 100%; }
+.catalog-card .btn-secondary { margin-top: 0; }
+.catalog-card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.price { font-weight: 700; font-size: 1.05rem; color: #fff; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tag {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted); background: rgba(0,0,0,0.2);
+}
+.mono, code, pre {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.mono, code {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 3px 8px; border-radius: 8px;
+  border: 1px solid var(--border);
+  word-break: break-all;
+}
+pre {
+  background: rgba(0, 0, 0, 0.45);
+  color: #dbeafe;
+  padding: 14px 16px;
+  border-radius: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  line-height: 1.45;
+}
+a.button, button[type="submit"], .btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+a.button, button[type="submit"] {
+  color: #0b1020;
+  background: linear-gradient(120deg, #c4b5fd, #67e8f9);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.35);
+}
+a.button:hover, button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(34, 211, 238, 0.25);
+  text-decoration: none;
+  color: #0b1020;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.btn-secondary:hover { background: var(--surface2); text-decoration: none; color: var(--text); }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 0.85rem; font-weight: 600; color: #dbe4ff; margin-bottom: 6px; }
+input[type="text"], input[type="password"], textarea {
+  width: 100%; max-width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.95rem;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(167, 139, 250, 0.7);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+textarea { max-width: 100%; min-height: 120px; resize: vertical; }
+ul.examples { margin: 8px 0 0; padding-left: 1.15rem; color: var(--muted); }
+ul.examples li { margin: 6px 0; }
+.answer {
+  background: rgba(0, 0, 0, 0.35);
+  border-left: 4px solid var(--accent2);
+  padding: 14px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-wrap;
+  color: #e8ecff;
+}
+.split-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.divider { height: 1px; background: var(--border); margin: 18px 0; }
+.footer-note { margin-top: 36px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+"""
+
+
 def html_page(title: str, body: str) -> HTMLResponse:
-    return HTMLResponse(
-        f"""
-        <html>
-        <head>
-          <title>{title}</title>
-          <style>
-            body {{ font-family: Arial, sans-serif; margin: 40px; line-height: 1.5; }}
-            .card {{ border: 1px solid #d0d7de; border-radius: 10px; padding: 18px; margin: 18px 0; }}
-            .mono {{ font-family: Consolas, monospace; background: #f6f8fa; padding: 2px 6px; border-radius: 6px; }}
-            a.button {{ display: inline-block; margin-top: 10px; padding: 8px 12px; background: #0b5fff; color: white; text-decoration: none; border-radius: 8px; }}
-            textarea {{ width: 100%; max-width: 760px; min-height: 90px; padding: 10px; }}
-            button {{ padding: 8px 12px; background: #0b5fff; color: white; border: 0; border-radius: 8px; cursor: pointer; }}
-            .answer {{ background: #f6f8fa; border-left: 4px solid #0b5fff; padding: 12px; white-space: pre-wrap; }}
-          </style>
-        </head>
-        <body>
-          <h1>{title}</h1>
-          <p><a href="/">Home</a> | <a href="/catalog">Catalog</a> | <a href="/my-agents">My Agents</a> | <a href="/login">Login</a> | <a href="/signup">Sign up</a> | <a href="/logout">Logout</a></p>
-          {body}
-        </body>
-        </html>
-        """
-    )
+    safe_title = html.escape(title)
+    safe_brand = html.escape(MARKETPLACE_NAME)
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{safe_title} · {safe_brand}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>{_marketplace_styles()}</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <a href="/catalog" class="brand-mark" style="text-decoration:none;">{safe_brand}</a>
+        <span class="brand-tag">Discover and run Chinook agents</span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="/catalog">Catalog</a>
+        <a href="/my-agents">My agents</a>
+        <a href="/login">Log in</a>
+        <a href="/signup">Sign up</a>
+        <a href="/logout">Log out</a>
+      </nav>
+    </header>
+    <main>
+      <div class="page-head">
+        <h1>{safe_title}</h1>
+      </div>
+      {body}
+    </main>
+    <p class="footer-note">Local demo marketplace · keep purchase tokens private</p>
+  </div>
+</body>
+</html>"""
+    return HTMLResponse(doc)
 
 
 def create_marketplace_app(
@@ -347,60 +541,88 @@ def create_marketplace_app(
             user = None
         cards = []
         for listing in resolved_catalog:
+            name = html.escape(str(listing["name"]))
+            desc = html.escape(str(listing["description"]))
+            price = html.escape(str(listing["price_display"]))
+            raw_id = str(listing["agent_id"])
+            tag_spans = "".join(
+                f'<span class="tag">{html.escape(str(t))}</span>' for t in listing.get("tags", [])
+            )
             cards.append(
                 f"""
-                <div class="card">
-                  <h2>{listing['name']}</h2>
-                  <p>{listing['description']}</p>
-                  <p><strong>Price:</strong> {listing['price_display']}</p>
-                  <p><strong>Tags:</strong> {", ".join(listing.get('tags', []))}</p>
-                  <p><a href="/catalog/{listing['agent_id']}">View details</a></p>
-                </div>
+                <article class="card catalog-card">
+                  <h2>{name}</h2>
+                  <p>{desc}</p>
+                  <div class="price-row">
+                    <span class="price">{price}</span>
+                    <a class="btn-secondary" href="/catalog/{raw_id}">Details →</a>
+                  </div>
+                  <div class="tags">{tag_spans}</div>
+                </article>
                 """
             )
         intro = (
-            f"<p>Signed in as <strong>{html.escape(str(user.get('username')))}</strong>.</p>" if user else
-            "<p>You are browsing anonymously. Log in to buy agents.</p>"
+            f'<div class="banner">Signed in as <strong>{html.escape(str(user.get("username")))}</strong>. '
+            f'<span class="muted">You can purchase agents and open chat from the catalog.</span></div>'
+            if user
+            else '<div class="banner"><span class="muted">Browse the catalog anonymously. </span>'
+            '<strong>Log in</strong> to purchase agents and use <em>My agents</em>.</div>'
         )
-        return html_page("Agent Marketplace Catalog", intro + "".join(cards))
+        grid = f'<div class="catalog-grid">{"".join(cards)}</div>'
+        return html_page("Catalog", intro + grid)
 
     @app.get("/catalog/{agent_id}", response_class=HTMLResponse)
     def agent_detail(agent_id: str, request: Request) -> HTMLResponse:
         listing = get_listing(agent_id)
         is_logged_in = bool(request.cookies.get(MARKETPLACE_SESSION_COOKIE))
         buy_cta = (
-            f'<a class="button" href="/buy/{agent_id}">Mock Buy {listing["name"]}</a>'
+            f'<a class="button" href="/buy/{agent_id}">Purchase {html.escape(str(listing["name"]))}</a>'
             if is_logged_in
-            else '<a class="button" href="/login">Log in to buy</a>'
+            else '<a class="button" href="/login">Log in to purchase</a>'
         )
-        examples = "".join(f"<li>{example}</li>" for example in listing.get("examples", []))
+        examples = "".join(
+            f"<li>{html.escape(str(example))}</li>" for example in listing.get("examples", [])
+        )
+        tags = "".join(f'<span class="tag">{html.escape(str(t))}</span>' for t in listing.get("tags", []))
         body = f"""
         <div class="card">
-          <p>{listing['description']}</p>
-          <p><strong>Price:</strong> {listing['price_display']}</p>
-          <p><strong>Version:</strong> {listing['version']}</p>
-          <p><strong>Backend:</strong> {listing.get('backend_mode', listing.get('backend_type', 'unknown'))}</p>
-          <p><strong>Examples:</strong></p>
-          <ul>{examples}</ul>
-          {buy_cta}
+          <p class="muted" style="margin-top:0;">{html.escape(str(listing["description"]))}</p>
+          <div class="divider"></div>
+          <div class="price-row">
+            <span class="price">{html.escape(str(listing["price_display"]))}</span>
+            <span class="mono">v{html.escape(str(listing["version"]))}</span>
+          </div>
+          <p class="muted" style="margin-bottom:8px;">Capability mode: <span class="mono">{html.escape(str(listing.get("backend_mode", listing.get("backend_type", "unknown"))))}</span></p>
+          <div class="tags" style="margin-bottom:14px;">{tags}</div>
+          <p style="margin-bottom:8px;"><strong>Try asking</strong></p>
+          <ul class="examples">{examples}</ul>
+          <div class="split-actions">{buy_cta}</div>
         </div>
         """
-        return html_page(listing["name"], body)
+        return html_page(str(listing["name"]), body)
 
     @app.get("/signup", response_class=HTMLResponse)
     def signup_page() -> HTMLResponse:
         body = """
         <div class="card">
-          <p>Create a workplace and a user account.</p>
+          <p class="muted" style="margin-top:0;">Create a <strong>workplace</strong> (your org) and the first <strong>admin</strong> user.</p>
           <form method="post" action="/signup">
-            <label><strong>Workplace</strong></label><br/>
-            <input type="text" name="workplace" style="width: 360px; padding: 8px;" placeholder="acme" required/><br/><br/>
-            <label><strong>Username</strong></label><br/>
-            <input type="text" name="username" style="width: 360px; padding: 8px;" placeholder="jane" required/><br/><br/>
-            <label><strong>Display name</strong></label><br/>
-            <input type="text" name="display_name" style="width: 360px; padding: 8px;" placeholder="Jane Doe" required/><br/><br/>
-            <label><strong>Password</strong></label><br/>
-            <input type="password" name="password" style="width: 360px; padding: 8px;" required/><br/><br/>
+            <div class="field">
+              <label for="workplace">Workplace</label>
+              <input id="workplace" type="text" name="workplace" placeholder="e.g. acme" required autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="username">Username</label>
+              <input id="username" type="text" name="username" placeholder="e.g. jane" required autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="display_name">Display name</label>
+              <input id="display_name" type="text" name="display_name" placeholder="Jane Doe" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" type="password" name="password" required autocomplete="new-password" />
+            </div>
             <button type="submit">Create account</button>
           </form>
         </div>
@@ -433,15 +655,19 @@ def create_marketplace_app(
     def login_page() -> HTMLResponse:
         body = """
         <div class="card">
-          <p>Log in to buy and use agents.</p>
+          <p class="muted" style="margin-top:0;">Log in to purchase agents and open secured chat.</p>
           <form method="post" action="/login">
-            <label><strong>Username</strong></label><br/>
-            <input type="text" name="username" style="width: 360px; padding: 8px;" required/><br/><br/>
-            <label><strong>Password</strong></label><br/>
-            <input type="password" name="password" style="width: 360px; padding: 8px;" required/><br/><br/>
+            <div class="field">
+              <label for="login_user">Username</label>
+              <input id="login_user" type="text" name="username" required autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="login_pass">Password</label>
+              <input id="login_pass" type="password" name="password" required autocomplete="current-password" />
+            </div>
             <button type="submit">Log in</button>
           </form>
-          <p>New here? <a href="/signup">Create an account</a>.</p>
+          <p class="muted" style="margin-top:18px;">New here? <a href="/signup">Create an account</a></p>
         </div>
         """
         return html_page("Login", body)
@@ -482,29 +708,73 @@ def create_marketplace_app(
         base_url = resolve_base_url(request)
         card_url = f"{base_url}/agents/{agent_id}/.well-known/agent-card.json"
         agent_url = f"{base_url}/agents/{agent_id}/a2a"
+        ln = html.escape(str(listing["name"]))
+        buyer = html.escape(str(user["display_name"]))
+        pid = html.escape(str(purchase["purchase_id"]))
+        tok = html.escape(str(purchase["access_token"]))
+        curl_card = html.escape(
+            f'curl -H "Authorization: Bearer {purchase["access_token"]}" "{card_url}"'
+        )
+        sample_payload = {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "message/send",
+            "params": {
+                "message": {
+                    "role": "user",
+                    "parts": [{"type": "text", "text": "Suggest songs like AC/DC"}],
+                }
+            },
+        }
+        curl_a2a = html.escape(
+            "curl -X POST "
+            f'-H "Authorization: Bearer {purchase["access_token"]}" '
+            '-H "Content-Type: application/json" '
+            f'"{agent_url}" '
+            f"-d '{json.dumps(sample_payload)}'"
+        )
+        ps_chat = html.escape(
+            "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\chat_marketplace_agent.ps1 "
+            f'-Token "<paste access token from above>" -AgentId "{agent_id}"'
+        )
         body = f"""
         <div class="card">
-          <p><strong>Purchased agent:</strong> {listing['name']}</p>
-          <p><strong>Buyer:</strong> {user['display_name']}</p>
-          <p><strong>Purchase ID:</strong> {purchase['purchase_id']}</p>
-          <p><strong>Agent card URL:</strong> <span class="mono">{card_url}</span></p>
-          <p><strong>Chat page:</strong> <a href="/my-agents/{agent_id}/chat">Chat with this agent</a></p>
-          <p><strong>Developer A2A API URL:</strong> <span class="mono">{agent_url}</span></p>
-          <p><strong>Browser card view:</strong> <a href="/my-agents/{agent_id}/card">Open authenticated card in browser</a></p>
-          <p><strong>Access token:</strong> <span class="mono">{purchase['access_token']}</span></p>
-          <p><strong>curl example:</strong></p>
-          <pre>curl -H "Authorization: Bearer {purchase['access_token']}" "{card_url}"</pre>
-          <pre>curl -X POST -H "Authorization: Bearer {purchase['access_token']}" -H "Content-Type: application/json" "{agent_url}" -d '{{"jsonrpc":"2.0","id":"1","method":"message/send","params":{{"message":{{"role":"user","parts":[{{"type":"text","text":"How many invoices exist in the database?"}}]}}}}}}'</pre>
+          <p style="margin-top:0;"><span class="muted">Purchased</span><br/><strong style="font-size:1.15rem;">{ln}</strong></p>
+          <div class="divider"></div>
+          <p><strong>Buyer</strong><br/><span class="muted">{buyer}</span></p>
+          <p><strong>Purchase ID</strong><br/><span class="mono">{pid}</span></p>
+          <div class="split-actions">
+            <a class="button" href="/my-agents/{agent_id}/chat">Open chat</a>
+            <a class="btn-secondary" href="/my-agents/{agent_id}/card">View agent card</a>
+          </div>
+          <div class="divider"></div>
+          <p class="muted" style="margin-bottom:6px;">Agent card URL</p>
+          <p><code>{html.escape(card_url)}</code></p>
+          <p class="muted" style="margin-bottom:6px;">Developer A2A URL</p>
+          <p><code>{html.escape(agent_url)}</code></p>
+          <p class="muted" style="margin-bottom:6px;">Access token <span style="color:var(--danger);">(secret)</span></p>
+          <p><code>{tok}</code></p>
+          <p class="muted" style="margin-top:16px;margin-bottom:6px;">curl · fetch agent card</p>
+          <pre>{curl_card}</pre>
+          <p class="muted" style="margin-bottom:6px;">curl · send a message (A2A)</p>
+          <pre>{curl_a2a}</pre>
+          <p class="muted" style="margin-top:16px;margin-bottom:6px;">PowerShell · interactive chat (same API URL + token)</p>
+          <p class="muted" style="margin-top:0;">Run from your project folder (where <code>scripts</code> lives). Replace the token placeholder with the value above.</p>
+          <pre>{ps_chat}</pre>
         </div>
         """
-        return html_page("Purchase Complete", body)
+        return html_page("Purchase complete", body)
 
     @app.get("/my-agents", response_class=HTMLResponse)
     def my_agents(request: Request) -> HTMLResponse:
         user = require_session_user(request, resolved_store)
         purchases = resolved_store.list_purchases_for_user(int(user["id"]))
         if not purchases:
-            return html_page("My Agents", "<p>You have not purchased any agents yet.</p>")
+            return html_page(
+                "My agents",
+                '<div class="card"><p class="muted" style="margin:0;">You have not purchased any agents yet. '
+                'Browse the <a href="/catalog">catalog</a> to get started.</p></div>',
+            )
 
         base_url = resolve_base_url(request)
         cards = []
@@ -513,37 +783,49 @@ def create_marketplace_app(
             card_url = f"{base_url}/agents/{purchase['agent_id']}/.well-known/agent-card.json"
             agent_url = f"{base_url}/agents/{purchase['agent_id']}/a2a"
             chat_url = f"/my-agents/{purchase['agent_id']}/chat"
+            aname = html.escape(str(listing["name"]))
+            st = html.escape(str(purchase["status"]))
+            tpre = html.escape(str(purchase["token_prefix"]))
+            paid = html.escape(str(purchase["agent_id"]))
             cards.append(
                 f"""
-                <div class="card">
-                  <h2>{listing['name']}</h2>
-                  <p><strong>Status:</strong> {purchase['status']}</p>
-                  <p><strong>Token prefix:</strong> <span class="mono">{purchase['token_prefix']}...</span></p>
-                  <p><strong>Agent card URL:</strong> <span class="mono">{card_url}</span></p>
-                  <p><strong>Chat page:</strong> <a class="button" href="{chat_url}">Chat with agent</a></p>
-                  <p><strong>Developer A2A API URL:</strong> <span class="mono">{agent_url}</span></p>
-                  <p><a href="/my-agents/{purchase['agent_id']}/card">Open authenticated card in browser</a></p>
-                </div>
+                <article class="card">
+                  <h2>{aname}</h2>
+                  <p class="muted" style="margin-top:0;">Status: <strong>{st}</strong> · token prefix <span class="mono">{tpre}…</span></p>
+                  <div class="split-actions">
+                    <a class="button" href="{chat_url}">Chat</a>
+                    <a class="btn-secondary" href="/my-agents/{paid}/card">Agent card</a>
+                  </div>
+                  <div class="divider"></div>
+                  <p class="muted" style="margin-bottom:6px;">Agent card URL</p>
+                  <p><code>{html.escape(card_url)}</code></p>
+                  <p class="muted" style="margin-bottom:6px;">A2A URL</p>
+                  <p><code>{html.escape(agent_url)}</code></p>
+                </article>
                 """
             )
-        return html_page("My Agents", "".join(cards))
+        return html_page("My agents", "".join(cards))
 
     @app.get("/my-agents/{agent_id}/chat", response_class=HTMLResponse)
     def owned_agent_chat_page(agent_id: str, request: Request) -> HTMLResponse:
         listing = get_listing(agent_id)
         require_owned_agent_access(agent_id, request, resolved_store)
         default_question = html.escape(str(listing.get("examples", ["How many invoices exist in the database?"])[0]))
+        aid = html.escape(agent_id)
+        lname = html.escape(str(listing["name"]))
         body = f"""
         <div class="card">
-          <p>You are chatting with <strong>{listing['name']}</strong>. Ask a question and the marketplace will securely call the purchased agent for you.</p>
-          <form method="post" action="/my-agents/{agent_id}/chat">
-            <label for="question"><strong>Your question</strong></label><br/>
-            <textarea id="question" name="question">{default_question}</textarea><br/><br/>
-            <button type="submit">Ask Agent</button>
+          <p class="muted" style="margin-top:0;">Chat with <strong>{lname}</strong>. Your session authorizes the marketplace to call this agent for you.</p>
+          <form method="post" action="/my-agents/{aid}/chat">
+            <div class="field">
+              <label for="question">Your question</label>
+              <textarea id="question" name="question" rows="5">{default_question}</textarea>
+            </div>
+            <button type="submit">Send</button>
           </form>
         </div>
         """
-        return html_page(f"Chat with {listing['name']}", body)
+        return html_page(f"Chat · {listing['name']}", body)
 
     @app.post("/my-agents/{agent_id}/chat", response_class=HTMLResponse)
     async def owned_agent_chat_submit(agent_id: str, request: Request) -> HTMLResponse:
@@ -568,17 +850,21 @@ def create_marketplace_app(
                 break
         if not answer:
             answer = json.dumps(result, indent=2, default=str)
+        aid = html.escape(agent_id)
         body = f"""
         <div class="card">
-          <p><strong>Agent:</strong> {html.escape(str(listing['name']))}</p>
-          <p><strong>Your question:</strong></p>
+          <p style="margin-top:0;"><strong>{html.escape(str(listing['name']))}</strong></p>
+          <p class="muted" style="margin-bottom:6px;">Your question</p>
           <div class="answer">{html.escape(question)}</div>
-          <p><strong>Agent answer:</strong></p>
+          <p class="muted" style="margin:16px 0 6px;">Answer</p>
           <div class="answer">{html.escape(answer)}</div>
-          <p><a class="button" href="/my-agents/{agent_id}/chat">Ask another question</a></p>
+          <div class="split-actions" style="margin-top:18px;">
+            <a class="button" href="/my-agents/{aid}/chat">Ask another</a>
+            <a class="btn-secondary" href="/my-agents">Back to my agents</a>
+          </div>
         </div>
         """
-        return html_page(f"Chat with {listing['name']}", body)
+        return html_page(f"Chat · {listing['name']}", body)
 
     @app.get("/my-agents/{agent_id}/card", response_class=HTMLResponse)
     def owned_agent_card_view(agent_id: str, request: Request) -> HTMLResponse:
@@ -588,12 +874,12 @@ def create_marketplace_app(
         card_json = json.dumps(card, indent=2)
         body = f"""
         <div class="card">
-          <p>This is the authenticated buyer view of the agent card for <strong>{listing['name']}</strong>.</p>
-          <p>The API endpoint still requires a bearer token for external clients, but you can inspect the card here in the browser because you are logged in and own this purchase.</p>
-          <pre>{card_json}</pre>
+          <p class="muted" style="margin-top:0;">Buyer view of the Agent Card for <strong>{html.escape(str(listing['name']))}</strong>.</p>
+          <p class="muted">External clients must still send <code>Authorization: Bearer &lt;purchase-token&gt;</code> to the JSON endpoints.</p>
+          <pre>{html.escape(card_json)}</pre>
         </div>
         """
-        return html_page(f"{listing['name']} Card", body)
+        return html_page(f"Agent card · {listing['name']}", body)
 
     @app.get("/agents/{agent_id}/.well-known/agent-card.json")
     def purchased_agent_card(agent_id: str, request: Request) -> JSONResponse:

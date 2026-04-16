@@ -1,4 +1,5 @@
 .env
+test_url.env
 marketplace.db
 __pycache__/
 chinook.db
